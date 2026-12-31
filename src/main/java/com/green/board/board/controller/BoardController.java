@@ -80,8 +80,10 @@ public class BoardController {
 		
 		// idx 로 View 에 보여줄 게시글 조회
 		BoardDto       board     =  boardMapper.getBoard( boardDto  );
-		String         content   =  board.getContent().replace("\n", "<br>" );
-		board.setContent(content);
+		if(board.getContent() != null) {
+			String         content   =  board.getContent().replace("\n", "<br>" );
+			board.setContent(content);
+		}
 		
 		String         menu_id   =  boardDto.getMenu_id();
 		
