@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.green.board.users.mapper.UserMapper">
+ 
+  <insert id="insertUser" >
+  
+  	INSERT INTO TUSER (
+	    USERID,
+	    PASSWD,
+	    USERNAME,
+	    EMAIL
+	) VALUES ( 
+	    #{ userid    },
+	    #{ passwd    },
+	    #{ username  },
+	    #{ email     }
+	)  
+  
+  </insert>
+  
+  <select   id="getUserList">
+  	
+  	SELECT
+	    USERID,
+	    PASSWD,
+	    USERNAME,
+	    EMAIL,
+	    CASE 
+	      WHEN   UPOINT  BETWEEN      0 AND    50000   THEN '새싹회원'  
+	      WHEN   UPOINT  BETWEEN  50001 AND    100000  THEN '나무회원'  
+	      WHEN   UPOINT  BETWEEN 100001 AND    500000  THEN '작은숲회원'  
+	      WHEN   UPOINT  BETWEEN 500001 AND  99999999  THEN '큰숲회원'  
+	    END   USERLEVEL,
+	    REGDATE
+	FROM
+	    TUSER
+	ORDER BY  REGDATE  DESC
+  
+  </select>
+  
+  <delete  id="deleteUser">
+  
+  	DELETE  
+  	  FROM  TUSER
+  	 WHERE  
+  	     USERID = #{ userid }     
+  
+  </delete>
+  
+  <select  id="getUser">
+  
+  	SELECT
+	    USERID,
+	    PASSWD,
+	    USERNAME,
+	    EMAIL,
+	    UPOINT,
+	    CASE 
+	      WHEN   UPOINT  BETWEEN      0 AND    50000   THEN '새싹회원'  
+	      WHEN   UPOINT  BETWEEN  50001 AND    100000  THEN '나무회원'  
+	      WHEN   UPOINT  BETWEEN 100001 AND    500000  THEN '작은숲회원'  
+	      WHEN   UPOINT  BETWEEN 500001 AND  99999999  THEN '큰숲회원'  
+	    END   USERLEVEL,
+	    TO_CHAR( REGDATE, 'YYYY-MM-DD AM HH:MI:SS DAY')  REGDATE 
+	FROM
+	    TUSER
+	WHERE
+	    USERID = #{ userid }    
+  
+  </select>
+  
+  <update  id="updateUser">
+  
+  	UPDATE 
+  	     TUSER
+	SET
+	     PASSWD  = #{ passwd  }
+	    , EMAIL  = #{ email   } 
+	    , UPOINT = #{ upoint  }
+	WHERE
+	    USERID   = #{ userid  }
+	   
+  </update>
+  
+  
+</mapper>
+
+
+
+
+
+
+
+
+
