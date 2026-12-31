@@ -93,6 +93,20 @@ public class BoardController {
 		return        mv;
 		
 	}
+	
+	// /Board/Delete/MENU04/3
+	@GetMapping("/Delete/{menu_id}/{idx}")
+	public  ModelAndView   delete( BoardDto boardDto ) {
+		// idx 롤 삭제
+		boardMapper.deleteBoard( boardDto  );		
+		
+		String  menu_id  =   boardDto.getMenu_id();
+		
+		// 목록 페이지로 돌아간다
+		ModelAndView  mv  = new ModelAndView();
+		mv.setViewName("redirect:/Board/List?menu_id=" + menu_id );
+		return        mv;
+	}
 }
 
 

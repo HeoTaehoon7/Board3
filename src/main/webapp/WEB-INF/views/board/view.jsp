@@ -97,7 +97,7 @@
      	      class="btn btn-primary">새글 쓰기</a>	
      	   <a href="/Board/UpdateForm?menu_id=${menu_id}&idx=${board.idx}"
      	      class="btn btn-warning">수정</a>	
-     	   <a href="/Board/Delete?menu_id=${menu_id}&idx=${board.idx}"
+     	   <a href="/Board/Delete/${menu_id}/${board.idx}"
      	      class="btn btn-danger">삭제</a>	
      	   <a href="/Board/List?menu_id=${menu_id}"
      	      class="btn btn-info">목록</a>	

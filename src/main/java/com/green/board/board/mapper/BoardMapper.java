@@ -15,6 +15,8 @@ public interface BoardMapper {
 
 	BoardDto getBoard(BoardDto boardDto);
 
+	void deleteBoard(BoardDto boardDto);
+
 }
 
 
